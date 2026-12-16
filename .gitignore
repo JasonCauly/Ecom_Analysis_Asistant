@@ -1,0 +1,77 @@
+# 本地配置和密钥
+.env
+.env.*
+!.env.example
+!.env.*.example
+!frontend/.env.development
+*.pem
+*.key
+*.p12
+*.pfx
+.ssh/
+
+# Python 环境和缓存
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 前端依赖、构建产物和缓存
+node_modules/
+dist/
+.vite/
+.vite-cache/
+*.tsbuildinfo
+*.local
+
+# 运行数据和上传文件；保留课程提供的评价样图
+backend/data/
+backend/uploads/*
+!backend/uploads/.gitkeep
+!backend/uploads/review_samples/
+!backend/uploads/review_samples/**
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# 本地发布包和协作记录
+/docs/
+release/
+.planning/
+.opencode/
+.codex/
+.claude/
+.agents/
+.cursor/
+.windsurf/
+.tmp/
+
+# AI 编程助手的本地说明与规则
+[Aa][Gg][Ee][Nn][Tt][Ss]*.[Mm][Dd]
+[Cc][Ll][Aa][Uu][Dd][Ee]*.[Mm][Dd]
+[Cc][Oo][Dd][Ee][Xx]*.[Mm][Dd]
+[Gg][Ee][Mm][Ii][Nn][Ii]*.[Mm][Dd]
+SKILL.md
+.cursorrules
+.cursorignore
+.windsurfrules
+.aider*
+.github/copilot-instructions.md
+.github/instructions/
+.github/agents/
+.github/prompts/
+
+# 编辑器和系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.sw?

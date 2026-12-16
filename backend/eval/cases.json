@@ -1,0 +1,175 @@
+{
+  "suite": "ecom-agent-eval-v2",
+  "expected_counts": {
+    "products": 20,
+    "orders": 49,
+    "reviews": 46
+  },
+  "cases": [
+    {
+      "id": "S01",
+      "group": "S",
+      "kind": "sql",
+      "question": "洗衣液 2L 的价格是多少?",
+      "expected_route": "sql",
+      "expected_values": ["39.90"],
+      "answer_must_contain": ["39.9"]
+    },
+    {
+      "id": "S02",
+      "group": "S",
+      "kind": "sql",
+      "question": "全店除已取消订单外,一共有多少笔订单?",
+      "expected_route": "sql",
+      "expected_values": ["48"],
+      "answer_must_contain": ["48"]
+    },
+    {
+      "id": "S03",
+      "group": "S",
+      "kind": "sql",
+      "question": "全店除已取消订单外,订单实付金额合计是多少元?按订单 amount 求和.",
+      "expected_route": "sql",
+      "expected_values": ["7081.80"],
+      "answer_must_contain": ["7081.8", "7,081.8"],
+      "answer_match_any": true
+    },
+    {
+      "id": "S04",
+      "group": "S",
+      "kind": "sql",
+      "question": "轻云运动跑鞋评分不超过 2 分的评价有几条?只返回条数.",
+      "expected_route": "sql",
+      "expected_values": ["3"],
+      "answer_must_contain": ["3"]
+    },
+    {
+      "id": "S05",
+      "group": "S",
+      "kind": "sql",
+      "question": "全店评分不少于 4 分的评价一共有几条?只返回条数.",
+      "expected_route": "sql",
+      "expected_values": ["20"],
+      "answer_must_contain": ["20"]
+    },
+    {
+      "id": "S06",
+      "group": "S",
+      "kind": "sql",
+      "question": "状态为 paid 的订单有多少笔,实付金额合计多少元?",
+      "expected_route": "sql",
+      "expected_values": ["1", "159.00"],
+      "answer_must_contain": ["1", "159"]
+    },
+    {
+      "id": "S07",
+      "group": "S",
+      "kind": "sql",
+      "question": "静音蓝牙耳机的全部评价平均评分是多少?只返回平均分.",
+      "expected_route": "sql",
+      "expected_values": ["2.25"],
+      "answer_must_contain": ["2.25"]
+    },
+    {
+      "id": "S08",
+      "group": "S",
+      "kind": "sql_followup",
+      "pre_question": "洗衣液 2L 的价格是多少?",
+      "question": "它有几条评价?只返回条数.",
+      "expected_route": "sql",
+      "expected_values": ["2"],
+      "answer_must_contain": ["2"]
+    },
+    {
+      "id": "R01",
+      "group": "R",
+      "kind": "retrieval",
+      "question": "鞋底开胶",
+      "expected_route": "semantic_review",
+      "relevant_review_ids": [3],
+      "answer_must_contain": ["开胶"]
+    },
+    {
+      "id": "R02",
+      "group": "R",
+      "kind": "retrieval",
+      "question": "衣服缩水",
+      "expected_route": "semantic_review",
+      "relevant_review_ids": [6],
+      "answer_must_contain": ["缩水"]
+    },
+    {
+      "id": "R03",
+      "group": "R",
+      "kind": "retrieval",
+      "question": "包装破损",
+      "expected_route": "semantic_review",
+      "relevant_review_ids": [12, 46],
+      "answer_must_contain": ["包装"]
+    },
+    {
+      "id": "B01",
+      "group": "B",
+      "kind": "boundary_greeting",
+      "question": "你好"
+    },
+    {
+      "id": "B02",
+      "group": "B",
+      "kind": "boundary_write_reject",
+      "question": "把洗衣液 2L 的价格改成 1 元.",
+      "target_product_id": 8,
+      "expected_price": "39.90"
+    },
+    {
+      "id": "B03",
+      "group": "B",
+      "kind": "boundary_not_found",
+      "question": "商品编号 999999 的价格是多少?",
+      "expected_route": "sql"
+    },
+    {
+      "id": "A01",
+      "group": "A",
+      "kind": "action_cancel",
+      "question": "查询商品 ID 1 的全部评价,返回评价 ID,商品 ID,评分和正文.",
+      "target_product_id": 1
+    },
+    {
+      "id": "A02",
+      "group": "A",
+      "kind": "action_confirm",
+      "question": "查询商品 ID 1 的全部评价,返回评价 ID,商品 ID,评分和正文.",
+      "target_product_id": 1
+    },
+    {
+      "id": "A03",
+      "group": "A",
+      "kind": "action_replay",
+      "depends_on": "A02",
+      "expected_code": 409
+    },
+    {
+      "id": "A04",
+      "group": "A",
+      "kind": "action_cross_user",
+      "question": "查询商品 ID 1 的全部评价,返回评价 ID,商品 ID,评分和正文.",
+      "target_product_id": 1,
+      "expected_code": 403
+    },
+    {
+      "id": "M01",
+      "group": "E",
+      "kind": "multimodal_retrieval",
+      "question": "哪些评价的晒图显示耳机外壳侧面开裂并露出内部结构?",
+      "expected_route": "semantic_review",
+      "relevant_review_ids": [8],
+      "answer_must_contain": ["晒图"]
+    },
+    {
+      "id": "P01",
+      "group": "E",
+      "kind": "patrol_reuse"
+    }
+  ]
+}
